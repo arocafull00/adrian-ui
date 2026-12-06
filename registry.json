@@ -1,0 +1,67 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "adrian",
+  "homepage": "https://adrian-ui.vercel.app",
+  "items": [
+    {
+      "name": "font-poppins",
+      "type": "registry:font",
+      "title": "Poppins",
+      "description": "Poppins 400/500/600/700 como fuente por defecto.",
+      "font": {
+        "family": "'Poppins', sans-serif",
+        "provider": "google",
+        "import": "Poppins",
+        "variable": "--font-sans",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/poppins"
+      },
+      "css": {
+        "@import \"@fontsource/poppins/500.css\"": {},
+        "@import \"@fontsource/poppins/600.css\"": {},
+        "@import \"@fontsource/poppins/700.css\"": {}
+      }
+    },
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Tema base",
+      "description": "Poppins y radio de 8px.",
+      "registryDependencies": ["@adrian/font-poppins"],
+      "cssVars": {
+        "light": {
+          "radius": "0.5rem"
+        }
+      }
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button (Radix)",
+      "description": "Botón estilo Untitled UI para proyectos Radix (new-york, radix-*).",
+      "dependencies": ["radix-ui", "class-variance-authority"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/radix/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button-base",
+      "type": "registry:ui",
+      "title": "Button (Base UI)",
+      "description": "Botón estilo Untitled UI para proyectos Base UI (base-*).",
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/base/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}
